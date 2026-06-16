@@ -1,0 +1,153 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.soee.nvidiastats\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "NVIDIA GPU Stats"
+msgstr "NVIDIA-GPU-Statistik"
+
+msgid "Utilization"
+msgstr "Auslastung"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Display"
+msgstr "Anzeige"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "VRAM bus"
+msgstr "VRAM-Bus"
+
+msgid "VRAM"
+msgstr "VRAM"
+
+msgid "Power"
+msgstr "Leistung"
+
+msgid "Power state"
+msgstr "Leistungszustand"
+
+msgid "Core clock"
+msgstr "Kerntakt"
+
+msgid "Memory clock"
+msgstr "Speichertakt"
+
+msgid "Temperature"
+msgstr "Temperatur"
+
+msgid "Fan"
+msgstr "Lüfter"
+
+msgid "Refresh rate"
+msgstr "Bildwiederholrate"
+
+msgid "Variable Refresh Rate"
+msgstr "Variable Bildwiederholrate"
+
+msgid "Never"
+msgstr "Nie"
+
+msgid "Always"
+msgstr "Immer"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "n/a"
+msgstr "n. v."
+
+msgid "Reduce desktop stutter"
+msgstr "Desktop-Ruckeln reduzieren"
+
+msgid "Enabled"
+msgstr "Aktiviert"
+
+msgid "Enable on boot & resume"
+msgstr "Bei Systemstart & Fortsetzen aktivieren"
+
+msgid "Action failed or was cancelled"
+msgstr "Aktion fehlgeschlagen oder abgebrochen"
+
+msgid "Driver %1"
+msgstr "Treiber %1"
+
+msgid "Driver info unavailable"
+msgstr "Treiberinformationen nicht verfügbar"
+
+msgid "Open kernel module"
+msgstr "Offenes Kernel-Modul"
+
+msgid "Proprietary kernel module"
+msgstr "Proprietäres Kernel-Modul"
+
+msgid "Keep open"
+msgstr "Geöffnet lassen"
+
+msgid "Waiting for nvidia-smi…"
+msgstr "Warten auf nvidia-smi…"
+
+msgid "P-state %1 · Core %2 MHz · Mem %3 MHz\nGPU %4%% · %5°C · %6 W"
+msgstr "P-state %1 · Kern %2 MHz · Spr. %3 MHz\nGPU %4%% · %5°C · %6 W"
+
+msgid "Refresh interval (ms):"
+msgstr "Aktualisierungsintervall (ms):"
+
+msgid "GPU index:"
+msgstr "GPU-Index:"
+
+msgid "nvidia-smi path:"
+msgstr "nvidia-smi-Pfad:"
+
+msgid "Show in panel:"
+msgstr "In Kontrollleiste anzeigen:"
+
+msgid "GPU utilization"
+msgstr "GPU-Auslastung"
+
+msgid "Memory utilization"
+msgstr "Speicherauslastung"
+
+msgid "Power draw"
+msgstr "Leistungsaufnahme"
+
+msgid "Graphics-clock floor (MHz):"
+msgstr "Mindest-Grafiktakt (MHz):"
+
+msgid "Memory-clock floor (MHz):"
+msgstr "Mindest-Speichertakt (MHz):"
+
+msgid "Warning threshold (%):"
+msgstr "Warnschwelle (%):"
+
+msgid "Danger threshold (%):"
+msgstr "Gefahrenschwelle (%):"
+
+msgid "Applied by the “Reduce desktop stutter” switch and persisted for boot/resume. The floor stops the GPU parking clocks low and starving the compositor."
+msgstr "Wird durch den Schalter „Desktop-Ruckeln reduzieren“ angewendet und für Systemstart/Fortsetzen gespeichert. Der Mindesttakt verhindert, dass die GPU die Taktraten niedrig hält und den Compositor ausbremst."
+
+msgid "Meter bars turn amber at the warning threshold and red at the danger threshold."
+msgstr "Die Anzeigebalken werden bei der Warnschwelle gelb und bei der Gefahrenschwelle rot."
+
+msgid "Toggle controls:"
+msgstr "Schalter:"
+
+msgid "These switches need a one-time backend setup. See the project README for installation."
+msgstr "Diese Schalter erfordern eine einmalige Backend-Einrichtung. Siehe die README des Projekts zur Installation."
+
+msgid "Which NVIDIA GPU to monitor and control (nvidia-smi -i). 0 is the first GPU — only change this if you have more than one NVIDIA card."
+msgstr "Welche NVIDIA-GPU überwacht und gesteuert wird (nvidia-smi -i). 0 ist die erste GPU – nur ändern, wenn Sie mehrere NVIDIA-Karten haben."
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "Clock floor"
+msgstr "Takt-Untergrenze"

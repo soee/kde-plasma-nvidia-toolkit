@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+#
+# nvidia-clock-control — privileged helper for the NVIDIA GPU Stats plasmoid.
+#
+# Applies/removes an anti-stutter GPU clock FLOOR (graphics + memory), and
+# manages the systemd service that re-applies it on boot and after resume.
+#
+# Invoked as root via pkexec (see polkit policy) or directly by systemd.
+# Read-only status is NOT handled here — the plasmoid reads the marker file and
+# `systemctl is-enabled` without privilege.
+#
+# Usage: nvidia-clock-control {apply|restore|enable-startup|disable-startup}
+
+set -eu
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+CONF=/etc/nvidia-clock-floor.conf
+SERVICE=nvidia-clock-floor.service
+MARKER=/run/nvidia-clock-floor.active
+
+# Defaults (overridden by $CONF if present).
+GPU_INDEX=0
+GPU_CLOCK_MIN=1200
+GPU_MEM_CLOCK_MIN=7001
+# shellcheck source=/dev/null
+[ -r "$CONF" ] && . "$CONF"
+
+need_root() {
+    if [ "$(id -u)" -ne 0 ]; then
+        echo "nvidia-clock-control: must run as root" >&2
+        exit 1
+    fi
+}
+
+is_uint() { case "$1" in ''|*[!0-9]*) return 1;; *) return 0;; esac; }
+
+# Persist the active floors so the boot service / resume hook use the same values.
+write_conf() {
+    cat > "$CONF" <<EOF
+# Managed by nvidia-clock-control (edited via the NVIDIA GPU Stats plasmoid).
+GPU_INDEX=${GPU_INDEX}
+GPU_CLOCK_MIN=${GPU_CLOCK_MIN}
+GPU_MEM_CLOCK_MIN=${GPU_MEM_CLOCK_MIN}
+EOF
+}
+
+max_graphics_clock() {
+    nvidia-smi -q -d SUPPORTED_CLOCKS -i "$GPU_INDEX" 2>/dev/null \
+        | awk '/Graphics/{print $(NF-1)}' | sort -nr | head -1
+}
+max_memory_clock() {
+    nvidia-smi -q -d SUPPORTED_CLOCKS -i "$GPU_INDEX" 2>/dev/null \
+        | awk '/Memory/{print $(NF-1)}' | sort -nr | head -1
+}
+
+apply() {
+    need_root
+    local g m persist=0
+    # Optional positional overrides from the plasmoid: apply [CORE_MHZ] [MEM_MHZ] [GPU_INDEX]
+    if [ -n "${1:-}" ]; then
+        is_uint "$1" || { echo "invalid core floor: $1" >&2; exit 3; }
+        GPU_CLOCK_MIN="$1"; persist=1
+    fi
+    if [ -n "${2:-}" ]; then
+        is_uint "$2" || { echo "invalid memory floor: $2" >&2; exit 3; }
+        GPU_MEM_CLOCK_MIN="$2"; persist=1
+    fi
+    if [ -n "${3:-}" ]; then
+        is_uint "$3" || { echo "invalid gpu index: $3" >&2; exit 3; }
+        GPU_INDEX="$3"; persist=1
+    fi
+    [ "$persist" -eq 1 ] && write_conf
+
+    g="$(max_graphics_clock)"
+    m="$(max_memory_clock)"
+
+    nvidia-smi -pm 1 -i "$GPU_INDEX" >/dev/null
+    [ -n "$g" ] && nvidia-smi -lgc "${GPU_CLOCK_MIN},${g}" -i "$GPU_INDEX" >/dev/null
+    [ -n "$m" ] && nvidia-smi -lmc "${GPU_MEM_CLOCK_MIN},${m}" -i "$GPU_INDEX" >/dev/null
+
+    touch "$MARKER"
+    echo "applied: core>=${GPU_CLOCK_MIN} MHz (<=${g:-?}), mem>=${GPU_MEM_CLOCK_MIN} MHz (<=${m:-?})"
+}
+
+restore() {
+    need_root
+    nvidia-smi -rgc -i "$GPU_INDEX" >/dev/null 2>&1 || true
+    nvidia-smi -rmc -i "$GPU_INDEX" >/dev/null 2>&1 || true
+    nvidia-smi -pm 0 -i "$GPU_INDEX" >/dev/null 2>&1 || true
+    rm -f "$MARKER"
+    echo "restored: clocks auto-managed, persistence off"
+}
+
+case "${1:-}" in
+    apply)            shift; apply "$@" ;;
+    restore)          restore ;;
+    enable-startup)
+        need_root
+        # Optional GPU index to persist before enabling the boot service.
+        if [ -n "${2:-}" ]; then
+            is_uint "$2" || { echo "invalid gpu index: $2" >&2; exit 3; }
+            GPU_INDEX="$2"; write_conf
+        fi
+        systemctl enable --now "$SERVICE" ;;
+    disable-startup)  need_root; systemctl disable "$SERVICE"; restore ;;
+    *)
+        echo "usage: $0 {apply|restore|enable-startup|disable-startup}" >&2
+        exit 2 ;;
+esac

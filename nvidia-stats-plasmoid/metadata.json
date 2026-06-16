@@ -1,0 +1,20 @@
+{
+    "KPlugin": {
+        "Id": "org.soee.nvidiastats",
+        "Name": "NVIDIA GPU Stats",
+        "Description": "Live NVIDIA GPU stats: P-state, core/memory clocks, utilization, VRAM, temperature, power and fan.",
+        "Icon": "video-display",
+        "Category": "System Information",
+        "License": "MIT",
+        "Version": "1.0.0",
+        "Authors": [
+            {
+                "Name": "soee",
+                "Email": "kontakt@soee.pl"
+            }
+        ],
+        "ExtraInformation": "NVIDIA®, GeForce® and RTX® are trademarks of NVIDIA Corporation. This is an independent, community-made tool and is not affiliated with, sponsored, or endorsed by NVIDIA Corporation. Trademarks are used for identification purposes only. No NVIDIA logos or brand assets are bundled."
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

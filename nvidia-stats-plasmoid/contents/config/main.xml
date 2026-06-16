@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+                          http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+    <group name="General">
+        <entry name="refreshInterval" type="Int">
+            <label>Polling interval for nvidia-smi, in milliseconds.</label>
+            <default>2000</default>
+        </entry>
+        <entry name="gpuIndex" type="Int">
+            <label>GPU index passed to nvidia-smi -i.</label>
+            <default>0</default>
+        </entry>
+        <entry name="nvidiaSmiPath" type="String">
+            <label>Path to the nvidia-smi executable.</label>
+            <default>nvidia-smi</default>
+        </entry>
+        <entry name="compactMetric" type="String">
+            <label>Which value to show in the panel: temp, gpu, mem or power.</label>
+            <default>temp</default>
+        </entry>
+    </group>
+    <group name="ClockFloor">
+        <entry name="coreFloor" type="Int">
+            <label>Graphics-clock floor in MHz applied by 'Stable clocks'.</label>
+            <default>1200</default>
+        </entry>
+        <entry name="memFloor" type="Int">
+            <label>Memory-clock floor in MHz applied by 'Stable clocks'.</label>
+            <default>7001</default>
+        </entry>
+        <entry name="warnPercent" type="Int">
+            <label>Usage % at which meter bars turn amber.</label>
+            <default>80</default>
+        </entry>
+        <entry name="dangerPercent" type="Int">
+            <label>Usage % at which meter bars turn red.</label>
+            <default>90</default>
+        </entry>
+    </group>
+</kcfg>

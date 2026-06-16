@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.soee.nvidiastats\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "NVIDIA GPU Stats"
+msgstr ""
+
+msgid "Utilization"
+msgstr ""
+
+msgid "Info"
+msgstr ""
+
+msgid "Display"
+msgstr ""
+
+msgid "GPU"
+msgstr ""
+
+msgid "VRAM bus"
+msgstr ""
+
+msgid "VRAM"
+msgstr ""
+
+msgid "Power"
+msgstr ""
+
+msgid "Power state"
+msgstr ""
+
+msgid "Core clock"
+msgstr ""
+
+msgid "Memory clock"
+msgstr ""
+
+msgid "Temperature"
+msgstr ""
+
+msgid "Fan"
+msgstr ""
+
+msgid "Refresh rate"
+msgstr ""
+
+msgid "Variable Refresh Rate"
+msgstr ""
+
+msgid "Never"
+msgstr ""
+
+msgid "Always"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "n/a"
+msgstr ""
+
+msgid "Reduce desktop stutter"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Enable on boot & resume"
+msgstr ""
+
+msgid "Action failed or was cancelled"
+msgstr ""
+
+msgid "Driver %1"
+msgstr ""
+
+msgid "Driver info unavailable"
+msgstr ""
+
+msgid "Open kernel module"
+msgstr ""
+
+msgid "Proprietary kernel module"
+msgstr ""
+
+msgid "Keep open"
+msgstr ""
+
+msgid "Waiting for nvidia-smi…"
+msgstr ""
+
+msgid "P-state %1 · Core %2 MHz · Mem %3 MHz\nGPU %4%% · %5°C · %6 W"
+msgstr ""
+
+msgid "Refresh interval (ms):"
+msgstr ""
+
+msgid "GPU index:"
+msgstr ""
+
+msgid "nvidia-smi path:"
+msgstr ""
+
+msgid "Show in panel:"
+msgstr ""
+
+msgid "GPU utilization"
+msgstr ""
+
+msgid "Memory utilization"
+msgstr ""
+
+msgid "Power draw"
+msgstr ""
+
+msgid "Graphics-clock floor (MHz):"
+msgstr ""
+
+msgid "Memory-clock floor (MHz):"
+msgstr ""
+
+msgid "Warning threshold (%):"
+msgstr ""
+
+msgid "Danger threshold (%):"
+msgstr ""
+
+msgid "Applied by the “Reduce desktop stutter” switch and persisted for boot/resume. The floor stops the GPU parking clocks low and starving the compositor."
+msgstr ""
+
+msgid "Meter bars turn amber at the warning threshold and red at the danger threshold."
+msgstr ""
+
+msgid "Toggle controls:"
+msgstr ""
+
+msgid "These switches need a one-time backend setup. See the project README for installation."
+msgstr ""
+
+msgid "Which NVIDIA GPU to monitor and control (nvidia-smi -i). 0 is the first GPU — only change this if you have more than one NVIDIA card."
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Clock floor"
+msgstr ""

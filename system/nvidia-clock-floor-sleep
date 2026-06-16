@@ -1,0 +1,17 @@
+#!/bin/sh
+#
+# systemd-sleep hook: re-apply the NVIDIA clock floor after resume.
+# Installed to /usr/lib/systemd/system-sleep/nvidia-clock-floor
+#
+# Called by systemd with: $1 = pre|post, $2 = suspend|hibernate|...
+# We act on "post" (resume), re-applying if the service is enabled OR the
+# floor was active before sleep (marker file survives suspend).
+
+case "$1" in
+    post)
+        if [ -e /run/nvidia-clock-floor.active ] \
+           || systemctl is-enabled --quiet nvidia-clock-floor.service 2>/dev/null; then
+            /usr/local/bin/nvidia-clock-control apply || true
+        fi
+        ;;
+esac

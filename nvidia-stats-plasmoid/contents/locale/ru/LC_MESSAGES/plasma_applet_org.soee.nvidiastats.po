@@ -1,0 +1,153 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.soee.nvidiastats\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "NVIDIA GPU Stats"
+msgstr "Статистика GPU NVIDIA"
+
+msgid "Utilization"
+msgstr "Загрузка"
+
+msgid "Info"
+msgstr "Сведения"
+
+msgid "Display"
+msgstr "Дисплей"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "VRAM bus"
+msgstr "Шина VRAM"
+
+msgid "VRAM"
+msgstr "VRAM"
+
+msgid "Power"
+msgstr "Питание"
+
+msgid "Power state"
+msgstr "Состояние питания"
+
+msgid "Core clock"
+msgstr "Частота ядра"
+
+msgid "Memory clock"
+msgstr "Частота памяти"
+
+msgid "Temperature"
+msgstr "Температура"
+
+msgid "Fan"
+msgstr "Вентилятор"
+
+msgid "Refresh rate"
+msgstr "Частота обновления"
+
+msgid "Variable Refresh Rate"
+msgstr "Переменная частота обновления (VRR)"
+
+msgid "Never"
+msgstr "Никогда"
+
+msgid "Always"
+msgstr "Всегда"
+
+msgid "Automatic"
+msgstr "Автоматически"
+
+msgid "n/a"
+msgstr "н/д"
+
+msgid "Reduce desktop stutter"
+msgstr "Уменьшить подтормаживание рабочего стола"
+
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "Enable on boot & resume"
+msgstr "Включать при загрузке и пробуждении"
+
+msgid "Action failed or was cancelled"
+msgstr "Действие не выполнено или отменено"
+
+msgid "Driver %1"
+msgstr "Драйвер %1"
+
+msgid "Driver info unavailable"
+msgstr "Сведения о драйвере недоступны"
+
+msgid "Open kernel module"
+msgstr "Открытый модуль ядра"
+
+msgid "Proprietary kernel module"
+msgstr "Проприетарный модуль ядра"
+
+msgid "Keep open"
+msgstr "Оставить открытым"
+
+msgid "Waiting for nvidia-smi…"
+msgstr "Ожидание nvidia-smi…"
+
+msgid "P-state %1 · Core %2 MHz · Mem %3 MHz\nGPU %4%% · %5°C · %6 W"
+msgstr "P-state %1 · Ядро %2 MHz · Память %3 MHz\nGPU %4%% · %5°C · %6 Вт"
+
+msgid "Refresh interval (ms):"
+msgstr "Интервал обновления (ms):"
+
+msgid "GPU index:"
+msgstr "Индекс GPU:"
+
+msgid "nvidia-smi path:"
+msgstr "Путь к nvidia-smi:"
+
+msgid "Show in panel:"
+msgstr "Показывать на панели:"
+
+msgid "GPU utilization"
+msgstr "Загрузка GPU"
+
+msgid "Memory utilization"
+msgstr "Загрузка памяти"
+
+msgid "Power draw"
+msgstr "Потребление энергии"
+
+msgid "Graphics-clock floor (MHz):"
+msgstr "Минимум частоты графики (MHz):"
+
+msgid "Memory-clock floor (MHz):"
+msgstr "Минимум частоты памяти (MHz):"
+
+msgid "Warning threshold (%):"
+msgstr "Порог предупреждения (%):"
+
+msgid "Danger threshold (%):"
+msgstr "Порог опасности (%):"
+
+msgid "Applied by the “Reduce desktop stutter” switch and persisted for boot/resume. The floor stops the GPU parking clocks low and starving the compositor."
+msgstr "Применяется переключателем «Уменьшить подтормаживание рабочего стола» и сохраняется для загрузки и пробуждения. Минимум не даёт GPU снижать частоты слишком низко и лишать компоновщик ресурсов."
+
+msgid "Meter bars turn amber at the warning threshold and red at the danger threshold."
+msgstr "Индикаторы становятся жёлтыми при пороге предупреждения и красными при пороге опасности."
+
+msgid "Toggle controls:"
+msgstr "Переключатели:"
+
+msgid "These switches need a one-time backend setup. See the project README for installation."
+msgstr "Этим переключателям нужна однократная настройка бэкенда. См. README проекта для установки."
+
+msgid "Which NVIDIA GPU to monitor and control (nvidia-smi -i). 0 is the first GPU — only change this if you have more than one NVIDIA card."
+msgstr "Какой GPU NVIDIA отслеживать и контролировать (nvidia-smi -i). 0 — первый GPU; меняйте, только если у вас несколько карт NVIDIA."
+
+msgid "General"
+msgstr "Основные"
+
+msgid "Clock floor"
+msgstr "Минимальная частота"
