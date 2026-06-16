@@ -5,6 +5,10 @@ clocks, utilization, VRAM, temperature, power and fan — plus an optional **ant
 clock floor** you can toggle from the popup and have applied automatically on boot and after
 resume from sleep.
 
+<p align="center">
+  <img src="screenshots/widget.png" alt="NVIDIA GPU Stats widget popup showing clocks, utilization, VRAM, temperature and the Reduce desktop stutter toggles" width="320">
+</p>
+
 It was built to fix a specific, common problem: on KDE Plasma (Wayland) with NVIDIA GPUs the
 desktop can feel choppy/laggy — window animations stutter the first few times after the
 machine has been idle or has just woken from sleep, then smooth out. The root cause is the GPU
@@ -17,6 +21,17 @@ compositor on high‑resolution panels. Pinning a clock *floor* fixes it.
 > 🛈 **Use at your own risk.** This is an independent hobby project that changes GPU clock
 > behavior on your system — see the [Disclaimer](#disclaimer) below. The code was written
 > largely with the help of an AI assistant; review it yourself before running it.
+
+---
+
+## Screenshots
+
+The configuration window — **General** (refresh interval, GPU index, `nvidia-smi` path, panel
+readout) and **Clock floor** (graphics/memory floors, meter warning/danger thresholds):
+
+| General | Clock floor |
+|:---:|:---:|
+| <img src="screenshots/settings-general.png" alt="Settings — General tab" width="420"> | <img src="screenshots/settings-clock-floor.png" alt="Settings — Clock floor tab" width="420"> |
 
 ---
 
